@@ -147,3 +147,4 @@ C:\Users\USER\Desktop\CourseBackendAPI\CourseBackendAPI\obj\Debug\net8.0\refint\
 C:\Users\USER\Desktop\CourseBackendAPI\CourseBackendAPI\obj\Debug\net8.0\CourseBackendAPI.pdb
 C:\Users\USER\Desktop\CourseBackendAPI\CourseBackendAPI\obj\Debug\net8.0\CourseBackendAPI.genruntimeconfig.cache
 C:\Users\USER\Desktop\CourseBackendAPI\CourseBackendAPI\obj\Debug\net8.0\ref\CourseBackendAPI.dll
+C:\Users\USER\Desktop\CourseBackendAPI\CourseBackendAPI\obj\Debug\net8.0\CourseBackendAPI.sourcelink.json

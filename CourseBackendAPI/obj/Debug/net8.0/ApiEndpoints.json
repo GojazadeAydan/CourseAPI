@@ -1,5 +1,58 @@
 [
   {
+    "ContainingType": "CourseBackendAPI.Controllers.Admin.GroupController",
+    "Method": "Create",
+    "RelativePath": "api/admin/Group/Create",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "CourseBackendAPI.DTOs.GroupDTOs.GroupCreateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CourseBackendAPI.Controllers.Admin.GroupController",
+    "Method": "Delete",
+    "RelativePath": "api/admin/Group/Delete/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CourseBackendAPI.Controllers.Admin.GroupController",
+    "Method": "Update",
+    "RelativePath": "api/admin/Group/Update/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "CourseBackendAPI.DTOs.GroupDTOs.GroupUpdateDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "CourseBackendAPI.Controllers.Admin.RoomController",
     "Method": "Create",
     "RelativePath": "api/admin/Room/Create",
@@ -48,6 +101,48 @@
         "Name": "request",
         "Type": "CourseBackendAPI.DTOs.RoomDTOs.RoomUpdateDTO",
         "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CourseBackendAPI.Controllers.Client.GroupController",
+    "Method": "GetAll",
+    "RelativePath": "api/Group/GetAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CourseBackendAPI.Controllers.Client.GroupController",
+    "Method": "GetById",
+    "RelativePath": "api/Group/GetById/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CourseBackendAPI.Controllers.Client.GroupController",
+    "Method": "Search",
+    "RelativePath": "api/Group/Search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "name",
+        "Type": "System.String",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": []

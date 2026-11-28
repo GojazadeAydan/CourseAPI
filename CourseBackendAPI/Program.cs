@@ -23,6 +23,7 @@ builder.Services.AddAutoMapper(
 );
 
 builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IGroupService, GroupService>();
 
 var app = builder.Build();
 

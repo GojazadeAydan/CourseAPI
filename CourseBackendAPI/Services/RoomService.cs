@@ -12,7 +12,7 @@ namespace CourseBackendAPI.Services
     {
         private readonly AppDbContext _context;
         private readonly IMapper _mapper;
-        
+
         public RoomService(AppDbContext context, IMapper mapper)
         {
             _context = context;
@@ -26,26 +26,27 @@ namespace CourseBackendAPI.Services
 
         public async Task DeleteAsync(int id)
         {
-            var room = await _context.Rooms.FirstOrDefaultAsync(r=>r.Id==id);
+            var room = await _context.Rooms.FirstOrDefaultAsync(r => r.Id == id);
             if (room is null) throw new NotFoundException("Not found");
             _context.Rooms.Remove(room);
             await _context.SaveChangesAsync();
         }
         public async Task<IEnumerable<RoomUIDTO>> GetAllAsync()
         {
-            return _mapper.Map<IEnumerable<RoomUIDTO>>(await _context.Rooms.ToListAsync());
+            return _mapper.Map<IEnumerable<RoomUIDTO>>(await _context.Rooms.Include(r => r.Groups).ToListAsync());
         }
 
         public async Task<RoomUIDTO> GetByIdAsync(int id)
         {
-            var room = await _context.Rooms.FirstOrDefaultAsync(r=>r.Id==id);
-            if(room is null) throw new NotFoundException("Not found");
+            var room = await _context.Rooms.Include(r => r.Groups).FirstOrDefaultAsync(r => r.Id == id);
+            if (room is null) throw new NotFoundException("Not found");
             return _mapper.Map<RoomUIDTO>(room);
         }
 
         public async Task<IEnumerable<RoomUIDTO>> SearchAsync(string name)
         {
             var rooms = await _context.Rooms
+                .Include(r => r.Groups)
                 .Where(r => r.Name.Contains(name))
                 .ToListAsync();
 
@@ -55,7 +56,7 @@ namespace CourseBackendAPI.Services
 
         public async Task<IEnumerable<RoomUIDTO>> SortByCapacityAsync(string key)
         {
-            var rooms = _context.Rooms.AsQueryable();
+            var rooms = _context.Rooms.Include(r => r.Groups).AsQueryable();
 
             switch (key.ToLower())
             {
@@ -78,11 +79,11 @@ namespace CourseBackendAPI.Services
 
         public async Task UpdateAsync(int id, RoomUpdateDTO room)
         {
-            var previousRoom = await _context.Rooms.FirstOrDefaultAsync(r=>r.Id==id);
+            var previousRoom = await _context.Rooms.FirstOrDefaultAsync(r => r.Id == id);
             if (previousRoom is null) throw new NotFoundException("Not found");
-            _mapper.Map(room,previousRoom);
+            _mapper.Map(room, previousRoom);
             await _context.SaveChangesAsync();
-          
+
         }
     }
 }
